@@ -1,0 +1,18 @@
+version: 1
+plugin: charging-asset-operations
+documents:
+  - id: knowledge-base-index
+    path: README.md
+    purpose: navigacia a pravidla autority knowledge base
+  - id: asset-field-catalog
+    path: asset-field-catalog.md
+    purpose: uzavrete field ids typy enumy a validacne pravidla
+  - id: operational-guardrails
+    path: operational-guardrails.md
+    purpose: hranice autorizacie potvrdenia a zakazanych operacii
+  - id: photo-rubrics
+    path: photo-rubrics.md
+    purpose: podporovane photo role a PASS RETAKE UNCERTAIN kriteria
+  - id: workflow-recipes
+    path: workflow-recipes.md
+    purpose: route helpdesk field write a safe delete workflowy

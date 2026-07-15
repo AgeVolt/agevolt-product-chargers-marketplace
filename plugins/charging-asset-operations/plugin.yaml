@@ -1,0 +1,24 @@
+id: charging-asset-operations
+display_name: "Charging Asset Operations"
+status: pilot
+purpose: "Riadený audit, terénne dopĺňanie a helpdesk správa údajov nabíjacej infraštruktúry."
+skills:
+  - id: charging-asset-field-ops
+    status: pilot
+  - id: charging-asset-helpdesk-ops
+    status: pilot
+kb:
+  - README.md
+  - catalog.yaml
+  - asset-field-catalog.md
+  - operational-guardrails.md
+  - photo-rubrics.md
+  - workflow-recipes.md
+rules:
+  source_of_truth: "business-logic + database asset_field_catalog contract version 1"
+  contract_version: 1
+  contract_hash: "a619478a2dbb3a39191774d1ba37d7e68f154fcb78f80a907d4e9a057a6ddbba"
+  authentication: "single existing AgeVolt portal MCP OAuth, on use"
+  no_secrets_in_plugin: true
+  raw_sql_or_json_path_forbidden: true
+  main_entities_never_deleted: true
