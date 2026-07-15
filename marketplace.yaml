@@ -1,0 +1,19 @@
+id: agevolt-product-chargers-marketplace
+codex_marketplace_id: product-chargers
+display_name: "AgeVolt Product Chargers"
+status: active-build
+structure_version: 1
+audience:
+  - product-chargers
+  - sales
+  - support
+  - service
+  - operations
+purpose: "Cenniky, navody, produktova KB, technicke informacie a sluzby okolo nabijaciek."
+plugins:
+  - charger-tender-bid-copilot
+  - charging-asset-operations
+rules:
+  create_plugins_only_after_creator_intake: true
+  runtime_package_contains_no_private_data: true
+  scope_is_chargers_and_related_services_only: true

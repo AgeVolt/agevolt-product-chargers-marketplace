@@ -1,0 +1,33 @@
+{
+  "name": "charging-asset-operations",
+  "version": "0.1.0",
+  "description": "AgeVolt field and helpdesk operations for charging assets through a strict audited MCP field catalog.",
+  "author": {
+    "name": "AgeVolt",
+    "email": "zustiak@agevolt.com",
+    "url": "https://www.agevolt.com"
+  },
+  "homepage": "https://github.com/AgeVolt/agevolt-product-chargers-marketplace",
+  "repository": "https://github.com/AgeVolt/agevolt-product-chargers-marketplace",
+  "license": "UNLICENSED",
+  "keywords": ["agevolt", "chargers", "field-ops", "helpdesk", "mcp", "asset-audit"],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Charging Asset Operations",
+    "shortDescription": "Field audits and helpdesk for chargers.",
+    "longDescription": "Audited AgeVolt workflows for charging-station field technicians and helpdesk. The plugin identifies charging assets, checks completeness, plans field routes, validates and uploads classified photos, returns a complete helpdesk dossier, and changes only fields from the closed Charging Asset Operations catalog. Every write uses preview, one-time confirmation, server-side authorization, stale-state protection, and readback.",
+    "developerName": "AgeVolt",
+    "category": "Productivity",
+    "capabilities": ["Interactive", "Read", "Write"],
+    "websiteURL": "https://www.agevolt.com",
+    "brandColor": "#280046",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/logo.png",
+    "defaultPrompt": [
+      "Plan a route to charging stations that are missing field data.",
+      "Find a charging station by city and parking spot, then show its helpdesk dossier.",
+      "Validate this photo and, after confirmation, attach it to the correct charging asset."
+    ]
+  }
+}
