@@ -16,4 +16,10 @@ V1 obsahuje iba public-safe workflow pravidla a odkazy na private KB. Konkretne 
 
 ### `charging-asset-operations`
 
-Plugin pre technikov a helpdesk: audit kompletnosti nabíjacích assetov, plánovanie terénnej trasy, riadené dopĺňanie údajov a fotografií a kompletný helpdesk dossier. Používa existujúci AgeVolt portal MCP OAuth flow a uzavretý serverový field catalog; neposkytuje raw SQL ani operácie mimo asset kontraktu.
+Plugin pre helpdesk a terénnych technikov: identifikácia stanice, audit
+completeness, dossier, checklisty a striktne obmedzené zapisovanie asset údajov
+a fotografií cez produkčný BFF MCP.
+
+Plugin registruje samostatný Codex server ID `agevolt-charging-assets` na
+existujúcom BFF Portal MCP endpointe. OAuth sa spúšťa pri inštalácii a
+WebSupport PHP fallback nie je súčasťou runtime registrácie.

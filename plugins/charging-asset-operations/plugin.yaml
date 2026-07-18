@@ -12,13 +12,20 @@ kb:
   - catalog.yaml
   - asset-field-catalog.md
   - operational-guardrails.md
+  - communication-style.md
+  - feedback-loop.md
   - photo-rubrics.md
   - workflow-recipes.md
+mcp:
+  - id: agevolt-charging-assets
+    type: http
+    url: "https://api1.my.agevolt.com/mcp/agevolt/mcp"
 rules:
   source_of_truth: "business-logic + database asset_field_catalog contract version 1"
   contract_version: 1
-  contract_hash: "a619478a2dbb3a39191774d1ba37d7e68f154fcb78f80a907d4e9a057a6ddbba"
-  authentication: "single existing AgeVolt portal MCP OAuth, on use"
+  contract_hash: "bd35413a334699b5c6f5724c6ee3ddf2d4418613f8a1102bedf99bb21603d28e"
+  authentication: "AgeVolt OAuth on install through the production BFF MCP"
   no_secrets_in_plugin: true
   raw_sql_or_json_path_forbidden: true
   main_entities_never_deleted: true
+  php_websupport_fallback_registered: false

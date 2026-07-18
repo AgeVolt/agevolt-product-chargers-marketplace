@@ -2,11 +2,11 @@ interface:
   display_name: "Charging Asset Helpdesk Ops"
   short_description: "Identify charger and manage its dossier."
   brand_color: "#280046"
-  default_prompt: "Use $charging-asset-helpdesk-ops to identify the caller's charging station, show its dossier, and change only allowlisted asset data after preview and confirmation."
+  default_prompt: "Use $charging-asset-helpdesk-ops to identify the caller's charging station. First ask whether I prefer simple or technical language, then show its dossier and change only allowlisted asset data after preview and confirmation."
 dependencies:
   tools:
     - type: "mcp"
-      value: "agevolt-portal"
-      description: "AgeVolt Portal MCP server"
+      value: "agevolt-charging-assets"
+      description: "AgeVolt Charging Assets MCP on production BFF"
       transport: "streamable_http"
       url: "https://api1.my.agevolt.com/mcp/agevolt/mcp"

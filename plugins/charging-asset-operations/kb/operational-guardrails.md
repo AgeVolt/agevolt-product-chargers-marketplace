@@ -2,14 +2,16 @@
 
 ## Nemenné hranice
 
-- Používaj iba `agevolt_asset_*` tools z existujúceho AgeVolt portal MCP. Nikdy nepouži raw SQL, názov tabuľky, stĺpec, JSONPath ani generický procedure tool.
-- Pred prvým write načítaj `agevolt_asset_contract_get`. Očakávaný contract je verzia `1` a hash `a619478a2dbb3a39191774d1ba37d7e68f154fcb78f80a907d4e9a057a6ddbba`. Pri inom hashi povoľ iba read a nahlás mismatch.
+- Používaj iba `agevolt_asset_*` tooly zo servera `agevolt-charging-assets`, ktorý smeruje na produkčný BFF MCP.
+- Nikdy nepouži shell, raw HTTP/token fallback, raw SQL, názov tabuľky, stĺpec, JSONPath ani generický procedure tool.
+- Ak požadovaný BFF tool nie je v aktuálnom chate viditeľný, zastav workflow, over MCP registráciu/OAuth a vyžiadaj nový chat alebo refresh. Zápis nikdy nesimuluj iným kanálom.
+- Pred prvým write načítaj `agevolt_asset_contract_get`. Očakávaný contract je verzia `1` a hash `bd35413a334699b5c6f5724c6ee3ddf2d4418613f8a1102bedf99bb21603d28e`. Pri inom hashi povoľ iba read a nahlás mismatch.
 - Hlavné entity stanica, EVSE/konektor, EMS skupina a space sa nikdy nemažú. CREATE je len lokalita, parkovisko a elektromer. DELETE je len odstránenie podporovanej hodnoty, nested položky, väzby alebo attachment UUID.
 - Skill nesmie spustiť alebo zastaviť nabíjanie, resetovať stanicu, meniť OCPP/MQTT security, `sec_mqtt`, EMS runtime limity/fail actions/cooldowny, cenu alebo schedule policy.
 - Každý write: read current state → `change_prepare`/`photo_prepare` → zobraz presný diff a dopad → explicitné potvrdenie používateľa → commit → readback. `confirmation_id` nikdy nevypisuj ani neprenášaj mimo commit call.
 - Fuzzy search výsledok vždy nechaj vybrať používateľa. Exact UUID/device/EVSE/SN možno vybrať priamo, ale pred write vždy ukáž meno, adresu a space.
 - Shared lokalita alebo space zmena musí ukázať všetky ovplyvnené stanice.
-- Citlivé údaje sú maskované. Full IBAN, daňové údaje, ICCID a firemné kontakty zobraz iba cez `sensitive_reveal` s konkrétnym dôvodom.
+- Citlivé údaje sú maskované. Full IBAN, daňové údaje, ICCID a firemné kontakty zobraz iba cez BFF `sensitive_reveal` s konkrétnym dôvodom.
 
 ## Field states
 

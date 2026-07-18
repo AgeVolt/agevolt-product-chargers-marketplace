@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "agevolt-portal": {
+    "agevolt-charging-assets": {
       "type": "http",
       "url": "https://api1.my.agevolt.com/mcp/agevolt/mcp"
     }

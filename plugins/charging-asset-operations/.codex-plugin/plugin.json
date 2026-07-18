@@ -1,6 +1,6 @@
 {
   "name": "charging-asset-operations",
-  "version": "0.1.0",
+  "version": "0.1.11",
   "description": "AgeVolt field and helpdesk operations for charging assets through a strict audited MCP field catalog.",
   "author": {
     "name": "AgeVolt",
@@ -16,7 +16,7 @@
   "interface": {
     "displayName": "Charging Asset Operations",
     "shortDescription": "Field audits and helpdesk for chargers.",
-    "longDescription": "Audited AgeVolt workflows for charging-station field technicians and helpdesk. The plugin identifies charging assets, checks completeness, plans field routes, validates and uploads classified photos, returns a complete helpdesk dossier, and changes only fields from the closed Charging Asset Operations catalog. Every write uses preview, one-time confirmation, server-side authorization, stale-state protection, and readback.",
+    "longDescription": "Audited AgeVolt workflows for charging-station field technicians and helpdesk through the production BFF MCP. Reads, writes and photos use a strict field catalog with preview, confirmation, authorization and readback.",
     "developerName": "AgeVolt",
     "category": "Productivity",
     "capabilities": ["Interactive", "Read", "Write"],

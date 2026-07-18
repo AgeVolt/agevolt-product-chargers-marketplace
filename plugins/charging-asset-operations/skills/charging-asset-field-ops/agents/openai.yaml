@@ -2,11 +2,11 @@ interface:
   display_name: "Charging Asset Field Ops"
   short_description: "Audit, route, and field data capture."
   brand_color: "#280046"
-  default_prompt: "Use $charging-asset-field-ops to plan or perform a safe charging-asset audit and guide me through field data and photo capture."
+  default_prompt: "Use $charging-asset-field-ops to plan or perform a safe charging-asset audit. First ask whether I prefer simple or technical language, then guide me through field data and photo capture."
 dependencies:
   tools:
     - type: "mcp"
-      value: "agevolt-portal"
-      description: "AgeVolt Portal MCP server"
+      value: "agevolt-charging-assets"
+      description: "AgeVolt Charging Assets MCP on production BFF"
       transport: "streamable_http"
       url: "https://api1.my.agevolt.com/mcp/agevolt/mcp"

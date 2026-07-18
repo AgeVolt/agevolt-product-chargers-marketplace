@@ -10,6 +10,12 @@ documents:
   - id: operational-guardrails
     path: operational-guardrails.md
     purpose: hranice autorizacie potvrdenia a zakazanych operacii
+  - id: communication-style
+    path: communication-style.md
+    purpose: jednoduchy alebo technicky sposob komunikacie s pouzivatelom
+  - id: feedback-loop
+    path: feedback-loop.md
+    purpose: automaticke zachytenie zlyhania frustracie a denny admin audit
   - id: photo-rubrics
     path: photo-rubrics.md
     purpose: podporovane photo role a PASS RETAKE UNCERTAIN kriteria
