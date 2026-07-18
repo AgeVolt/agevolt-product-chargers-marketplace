@@ -1,6 +1,6 @@
 # Asset field catalog v1
 
-Runtime DB katalóg je autorita. Tento public-safe sprievodca vysvetľuje, ako má Codex viesť používateľa. Očakávaný hash: `a619478a2dbb3a39191774d1ba37d7e68f154fcb78f80a907d4e9a057a6ddbba`.
+Runtime DB katalóg je autorita. Tento public-safe sprievodca vysvetľuje, ako má Codex viesť používateľa. Očakávaný hash: `bd35413a334699b5c6f5724c6ee3ddf2d4418613f8a1102bedf99bb21603d28e`.
 
 ## Stanica
 
@@ -13,6 +13,8 @@ Runtime DB katalóg je autorita. Tento public-safe sprievodca vysvetľuje, ako m
 | `station.ocppSerial` | OCPP `sn` | controlled correction, SECOND; mismatch s nameplate zachovať, nie prepisovať |
 | `station.ocppFirstSeenAt` | ISO timestamp prvého OCPP seen | controlled correction, SECOND, SYSTEM evidence; N/A povolené |
 | `station.touchpoint` | vyber existujúci TouchPoint rovnakého space | nevytvára sa nový; SECOND; UNASSIGN je povolený |
+| `station.location` | vyber existujúcu lokalitu alebo UUID práve vytvorenej lokality | iba rovnaký space; SECOND; `ASSIGN/UNASSIGN`; po CREATE sa nepriradí automaticky |
+| `station.parkingLot` | vyber existujúce parkovisko alebo UUID práve vytvoreného parkoviska | default stanice; iba rovnaký space; SECOND; `ASSIGN/UNASSIGN`; EVSE výnimky sa nemenia |
 | `station.paymentEnabled` | áno/nie | vyžaduje TouchPoint/projekt; SECOND |
 | `station.connectivity` | primary `MOBILE/WIFI_EXTERNAL/WIFI_TOUCHPOINT/ETHERNET/OTHER`, voliteľný backup a poznámka | OTHER musí mať poznámku; N/A povolené |
 | `station.sim` | ICCID, status `ACTIVE/INACTIVE/SUSPENDED/DEACTIVATED`, dátum aktivácie | celý blok alebo N/A; ICCID sensitive/reveal |
@@ -54,7 +56,9 @@ Runtime DB katalóg je autorita. Tento public-safe sprievodca vysvetľuje, ako m
 | `location.inspections` | revízie so scope lokality | scope podľa dokumentu |
 | `location.photo.situation/revisionReport` | natívne fotografie/dokument | podľa rubriky |
 
-Skill môže CREATE lokalitu a priradiť ju stanici, ale nikdy ju DELETE.
+Skill môže CREATE lokalitu a priradiť ju stanici cez `station.location`, ale nikdy ju DELETE. Po CREATE vždy ukáž vytvorenú lokalitu a zvlášť sa opýtaj, či ju má priradiť potvrdenej stanici.
+
+Skill môže CREATE parkovisko a následne ho priradiť ako default stanice cez `station.parkingLot`. CREATE a ASSIGN sú dve samostatné potvrdené zmeny. UNASSIGN odoberie iba default väzbu stanice; parkovisko nezmaže a `evse.parking_lot_id` konektorových výnimiek nemení.
 
 ## Elektromer a EMS skupina
 
